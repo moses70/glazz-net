@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Seite nicht gefunden"
+  description="Die angeforderte Seite existiert nicht."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container not-found">
+      <p class="eyebrow">Fehler 404</p>
+      <h1 class="not-found-title">Seite nicht gefunden</h1>
+      <p class="lead not-found-text">
+        Die angeforderte Adresse ist unter dieser Domain nicht verfügbar oder
+        wurde verschoben.
+      </p>
+      <p class="not-found-link">
+        <a id="back-home-link" href={withBase('/')}>Zur Startseite</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-6);
+  }
+
+  .not-found-title {
+    margin-top: var(--space-3);
+  }
+
+  .not-found-text {
+    margin-top: var(--space-4);
+  }
+
+  .not-found-link {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+  }
+</style>
