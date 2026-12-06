@@ -1,0 +1,163 @@
+---
+import { NAV_ITEMS, SITE } from '../config/site';
+import { isActivePath, withBase } from '../utils/url';
+import ThemeToggle from './ThemeToggle.astro';
+
+const currentPathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a id="brand-link" href={withBase('/')} class="brand">
+      <svg
+        class="brand-mark"
+        width="20"
+        height="20"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect
+          x="3"
+          y="3"
+          width="26"
+          height="26"
+          rx="5"
+          stroke="currentColor"
+          stroke-width="2"
+        ></rect>
+        <rect
+          x="8.5"
+          y="8.5"
+          width="11"
+          height="11"
+          rx="2"
+          fill="var(--color-accent)"
+          fill-opacity="0.18"
+          stroke="var(--color-accent)"
+          stroke-width="1.75"
+        ></rect>
+        <rect
+          x="16.5"
+          y="16.5"
+          width="7"
+          height="7"
+          rx="1.5"
+          fill="currentColor"
+        ></rect>
+      </svg>
+      <span class="brand-name">{SITE.name}</span>
+    </a>
+
+    <div class="header-controls">
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          {
+            NAV_ITEMS.map((item) => {
+              const active = isActivePath(currentPathname, item.href);
+              return (
+                <li>
+                  <a
+                    href={withBase(item.href)}
+                    class:list={['nav-link', { active }]}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--text-base);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .brand:hover {
+    color: var(--color-text);
+  }
+
+  .brand-mark {
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    padding-block: var(--space-1);
+    border-bottom: 1.5px solid transparent;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+  }
+
+  .nav-link.active {
+    color: var(--color-text);
+    font-weight: 500;
+    border-bottom-color: var(--color-accent);
+  }
+
+  @media (max-width: 520px) {
+    .header-controls {
+      gap: var(--space-3);
+    }
+
+    .nav-list {
+      gap: var(--space-4);
+    }
+  }
+</style>

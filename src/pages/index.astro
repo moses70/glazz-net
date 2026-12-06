@@ -1,0 +1,210 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+
+const principles = [
+  {
+    index: '01',
+    title: 'Reduziert',
+    text: 'Klare Typografie, ruhige Abstände und bewusster Verzicht auf dekorativen Ballast.',
+  },
+  {
+    index: '02',
+    title: 'Statisch & schnell',
+    text: 'Zur Build-Zeit mit Astro erzeugt — ohne unnötiges Client-JavaScript, externe Schriftarten oder Tracking.',
+  },
+  {
+    index: '03',
+    title: 'Erweiterbar',
+    text: 'Saubere Projektstruktur, striktes TypeScript und automatisiertes Deployment über GitHub Actions.',
+  },
+] as const;
+
+const specs = [
+  { label: 'Domain', value: SITE.domain },
+  { label: 'Status', value: 'Aufbau · Minimalversion' },
+  { label: 'Generator', value: 'Astro (Statisches HTML & CSS)' },
+  { label: 'Deployment', value: 'GitHub Actions → GitHub Pages' },
+] as const;
+---
+
+<BaseLayout>
+  <section class="section hero">
+    <div class="container">
+      <p class="eyebrow">{SITE.domain}</p>
+      <h1 class="hero-title">Klar strukturiert. Auf das Wesentliche reduziert.</h1>
+      <p class="lead hero-lead">
+        Dies ist die minimale Ausgangsbasis für <strong>{SITE.domain}</strong> —
+        schnell, sachlich gestaltet und über GitHub automatisch bereitgestellt.
+      </p>
+      <div class="hero-actions">
+        <a id="cta-about" class="button-primary" href={withBase('/ueber/')}>
+          Mehr über das Setup
+        </a>
+        <a id="cta-contact" class="button-secondary" href={withBase('/kontakt/')}>
+          Kontakt
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="principles-heading">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Ausrichtung</p>
+        <h2 id="principles-heading">Grundprinzipien</h2>
+      </div>
+
+      <ol class="principles-grid">
+        {
+          principles.map((item) => (
+            <li class="principle-item">
+              <span class="principle-index">{item.index}</span>
+              <h3 class="principle-title">{item.title}</h3>
+              <p class="principle-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="status-heading">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Infrastruktur</p>
+        <h2 id="status-heading">Aktueller Stand</h2>
+      </div>
+
+      <dl class="definition-list">
+        {
+          specs.map((spec) => (
+            <div class="definition-row">
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .hero-title {
+    margin-top: var(--space-3);
+    max-width: 22ch;
+  }
+
+  .hero-lead {
+    margin-top: var(--space-5);
+  }
+
+  .hero-lead strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.125rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .button-primary {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border: 1px solid var(--color-text);
+  }
+
+  .button-primary:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: hsl(0, 0%, 100%);
+  }
+
+  .button-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .button-secondary:hover {
+    background-color: var(--color-surface-subtle);
+    border-color: var(--color-text-muted);
+    color: var(--color-text);
+  }
+
+  .section-header {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .principle-item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .principle-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .principle-title {
+    margin-top: var(--space-1);
+  }
+
+  .principle-text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-block: var(--space-7) var(--space-6);
+    }
+
+    .principles-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+</style>

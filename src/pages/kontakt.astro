@@ -1,0 +1,55 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Kontakt"
+  description={`Kontakt- und Projektinformationen zu ${SITE.name}.`}
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Kontakt</p>
+      <h1 class="page-title">Kontakt &amp; Hinweise</h1>
+      <p class="lead page-lead">
+        Diese Seite befindet sich im initialen Aufbau. Kontaktangaben und
+        rechtliche Hinweise können zentral ergänzt werden.
+      </p>
+
+      <div class="info-block">
+        <dl class="definition-list">
+          <div class="definition-row">
+            <dt>Projekt</dt>
+            <dd>{SITE.name}</dd>
+          </div>
+          <div class="definition-row">
+            <dt>Quellcode</dt>
+            <dd>
+              <a href={SITE.repositoryUrl} rel="noopener noreferrer">
+                {SITE.repositoryUrl}
+              </a>
+            </dd>
+          </div>
+          <div class="definition-row">
+            <dt>Status</dt>
+            <dd>Basisversion · Impressum &amp; E-Mail bei Bedarf ergänzen</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-title {
+    margin-top: var(--space-3);
+  }
+
+  .page-lead {
+    margin-top: var(--space-4);
+  }
+
+  .info-block {
+    margin-top: var(--space-7);
+  }
+</style>

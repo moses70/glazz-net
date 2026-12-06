@@ -1,0 +1,77 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Über"
+  description={`Hintergrund, Gestaltung und technische Basis von ${SITE.name}.`}
+>
+  <article class="section">
+    <div class="container prose">
+      <p class="eyebrow">Über</p>
+      <h1 class="page-title">Technik &amp; Gestaltung</h1>
+      <p class="lead page-lead">
+        {SITE.name} startet bewusst schlank: statisches HTML, reduziertes CSS und eine
+        klare, wartbare Projektstruktur.
+      </p>
+
+      <div class="prose-body">
+        <h2>Gestaltungsansatz</h2>
+        <p>
+          Das Erscheinungsbild folgt einer sachlichen, dokumentorientierten
+          Typografie. Kontraste, Zeilenlängen und Abstände sind auf gute
+          Lesbarkeit auf Desktop- und Mobilgeräten abgestimmt — sowohl im hellen
+          als auch im dunklen Farbschema.
+        </p>
+
+        <h2>Datensparsamkeit</h2>
+        <p>
+          Die Seite verzichtet auf externe Schriftarten, Analyse-Skripte und
+          Drittanbieter-Einbindungen. Lediglich eine optionale Einstellung für
+          das Farbschema wird lokal im Browser gespeichert.
+        </p>
+
+        <h2>Infrastruktur</h2>
+        <p>
+          Änderungen werden über GitHub versioniert, bei Pull Requests
+          automatisch mittels <code>astro check</code> und{' '}
+          <code>astro build</code> geprüft und nach dem Merge auf{' '}
+          <code>main</code> direkt über GitHub Actions auf GitHub Pages
+          veröffentlicht.
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: var(--container-max);
+  }
+
+  .page-title {
+    margin-top: var(--space-3);
+  }
+
+  .page-lead {
+    margin-top: var(--space-4);
+  }
+
+  .prose-body {
+    margin-top: var(--space-7);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    max-width: 62ch;
+  }
+
+  .prose-body h2 {
+    font-size: var(--text-lg);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .prose-body h2:first-child {
+    margin-top: 0;
+  }
+</style>
